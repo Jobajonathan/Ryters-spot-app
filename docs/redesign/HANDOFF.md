@@ -68,7 +68,7 @@ Tested locally: each redirect resolves in a single hop to a 200 page with no loo
 
 The new setup is still one installation for the whole app (`src/components/site/Analytics.tsx`), so there's no duplicate tag. It is configured as follows:
 - Loads only when `VERCEL_ENV === 'production'` **and** a valid `G-` ID is stored. Local and preview traffic never reaches production reports.
-- Uses Consent Mode v2 with defaults denied. The banner on public pages offers "Allow analytics" or "Decline", and "Cookie settings" in the footer reopens it.
+- Nothing loads from Google until the visitor chooses "Allow analytics" in the cookie banner. "Essential only" stops collection and removes `_ga` cookies. "Cookie settings" in the footer and on the privacy page reopens the banner. Visitors who don't allow analytics aren't counted, so GA4 figures will undercount real traffic and leads; keep the lead log as the source of truth.
 - Note: the ID is read at build time for static pages, so **redeploy after setting or changing it**.
 
 Events (no names, emails, phone numbers or form text are ever sent):
@@ -166,3 +166,9 @@ The owner asked for a simple site. These were dropped:
 ### Not done (out of scope or needs facts)
 - No client work on the site. Client names and figures stay private.
 - No Insights articles (none written; the empty state is honest)
+
+## Insights articles
+
+Articles live as Markdown files in `src/content/insights/`. Front matter holds the title, slug, category, excerpt, search keywords, display order and an optional `date: YYYY-MM-DD`. Without a date, no date is shown. A post published from Admin → Blog Posts with the same slug replaces the file version.
+
+The old blog had three placeholder titles with no articles behind them. They have been written in full under the same slugs (`research-before-product-decisions`, `turning-expertise-into-knowledge-systems`, `from-idea-to-usable-roadmap`), so `/blog/<slug>` redirects reach real pages.

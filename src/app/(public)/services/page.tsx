@@ -1,10 +1,11 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import ServiceSchema from '@/components/site/ServiceSchema'
-import { CtaBand, DiscussButton, Glass, PageHero, Solid } from '@/components/site/ui'
+import { CtaBand, DiscussButton, PageHero, Solid } from '@/components/site/ui'
+import Slides from '@/components/site/Slides'
 import { SERVICES } from '@/lib/site'
 import Faq from '@/components/site/Faq'
-import { DiscoveryIllustration, KnowledgeIllustration, LaunchIllustration } from '@/components/site/illustrations'
+import { DevelopIllustration, DiscoveryIllustration, InvestigateIllustration, KnowledgeIllustration, LaunchIllustration, ShapeIllustration } from '@/components/site/illustrations'
 
 export const metadata: Metadata = {
   title: 'Website Design, Product Discovery & MVP Development in Nigeria',
@@ -67,7 +68,7 @@ export default function ServicesPage() {
       {/* Digital Launch */}
       <section id="digital-launch" className="rs-section rs-light" aria-labelledby="dl-title" style={{ scrollMarginTop: 80 }}>
         <div className="rs-container rs-stack-lg">
-          <div className="rs-media-split">
+          <div className="rs-media-split rs-reveal">
             <div className="rs-stack">
               <div className="rs-accent-rule" aria-hidden="true" />
               <h2 id="dl-title">Digital Launch: website design, SEO and social media setup</h2>
@@ -97,7 +98,7 @@ export default function ServicesPage() {
       {/* Product Discovery & Development */}
       <section id="product-discovery-development" className="rs-section rs-dark" aria-labelledby="pd-title" style={{ scrollMarginTop: 80 }}>
         <div className="rs-container rs-stack-lg">
-          <div className="rs-media-split rs-media-right">
+          <div className="rs-media-split rs-media-right rs-reveal">
             <div className="rs-stack">
               <div className="rs-accent-rule" aria-hidden="true" />
               <h2 id="pd-title">Product Discovery &amp; Development: from idea to MVP</h2>
@@ -106,16 +107,17 @@ export default function ServicesPage() {
             </div>
             <DiscoveryIllustration className="rs-illo" label="Illustration of customer research questions on sticky notes leading to two app wireframes and a decision to build version one" />
           </div>
-          <div className="rs-grid-3">
-            {stages.map(([name, what, out], i) => (
-              <Glass as="article" className="rs-card" key={name}>
-                <span className="rs-tag">Stage {i + 1}</span>
-                <h3>{name}</h3>
-                <p className="rs-dark-muted">{what}</p>
-                <p><strong>You get:</strong> {out}</p>
-              </Glass>
-            ))}
-          </div>
+          <Slides
+            tone="dark"
+            label="Product Discovery & Development, in three stages"
+            slides={stages.map(([name, what, out], i) => ({
+              kicker: `Stage ${i + 1}`,
+              title: name,
+              text: what,
+              extra: <p><strong>You get:</strong> {out}</p>,
+              visual: [<InvestigateIllustration key="a" />, <ShapeIllustration key="b" />, <DevelopIllustration key="c" />][i],
+            }))}
+          />
           <DiscussButton location="services_product_dev" service="product-discovery-development" />
         </div>
       </section>
@@ -123,7 +125,7 @@ export default function ServicesPage() {
       {/* Knowledge Products & Systems */}
       <section id="knowledge-products-systems" className="rs-section rs-light" aria-labelledby="kp-title" style={{ scrollMarginTop: 80 }}>
         <div className="rs-container rs-stack-lg">
-          <div className="rs-media-split">
+          <div className="rs-media-split rs-reveal">
             <div className="rs-stack">
               <div className="rs-accent-rule" aria-hidden="true" />
               <h2 id="kp-title">Knowledge Products &amp; Systems: documentation, playbooks and workflows</h2>
@@ -132,7 +134,7 @@ export default function ServicesPage() {
             </div>
             <KnowledgeIllustration className="rs-illo" label="Illustration of a team playbook with a checklist beside a four-step workflow: request, review, approve, deliver" />
           </div>
-          <div className="rs-grid-2">
+          <div className="rs-grid-2 rs-reveal">
             {knowledge.map(([name, when]) => (
               <div className="rs-card-plain" key={name}>
                 <h3>{name}</h3>

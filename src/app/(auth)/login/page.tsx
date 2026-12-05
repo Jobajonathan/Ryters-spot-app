@@ -149,7 +149,7 @@ export default function LoginPage() {
                 {error.includes('admin') && (
                   <div style={{ marginTop: '0.6rem' }}>
                     <Link href="/admin/login" style={{ color: 'inherit', fontWeight: 700, textDecoration: 'underline' }}>
-                      Go to Admin Portal →
+                      Go to Admin Portal
                     </Link>
                   </div>
                 )}

@@ -20,7 +20,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...pages.map(([path, priority]) => ({ url: `${SITE_URL}${path === '/' ? '' : path}`, priority })),
     ...posts.map((p) => ({
       url: `${SITE_URL}/insights/${p.slug}`,
-      lastModified: new Date((p as { updated_at?: string }).updated_at || p.published_at || Date.now()),
+      ...(p.updated_at || p.published_at ? { lastModified: new Date((p.updated_at || p.published_at) as string) } : {}),
       priority: 0.5,
     })),
   ]

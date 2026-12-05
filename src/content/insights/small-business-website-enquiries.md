@@ -1,11 +1,10 @@
-<!--
-DRAFT FOR OWNER REVIEW. Publish via Admin → Blog Posts. Paste everything below the line into "Content".
-Title: What a small business website needs to bring in enquiries
-Slug: small-business-website-enquiries
-Category: Digital Launch
-Excerpt: A good-looking website isn't enough. Here's what a small business website in Nigeria needs so customers can find you, trust you and get in touch.
-Target searches: small business website Nigeria; website design for small business Abuja; why my website doesn't get enquiries
--->
+---
+title: What a small business website needs to bring in enquiries
+slug: small-business-website-enquiries
+category: Digital Launch
+excerpt: A good-looking website isn't enough. Here's what a small business website in Nigeria needs so customers can find you, trust you and get in touch.
+keywords: small business website Nigeria, website design for small business Abuja, why my website doesn't get enquiries
+order: 2
 ---
 
 Many small businesses pay for a website, launch it and then hear nothing. The site looks fine, but the phone doesn’t ring. Usually the problem isn’t the design. It’s that the website doesn’t answer the questions customers have before they get in touch.

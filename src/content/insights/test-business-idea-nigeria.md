@@ -1,11 +1,10 @@
-<!--
-DRAFT FOR OWNER REVIEW. Publish via Admin → Blog Posts. Paste everything below the line into "Content".
-Title: How to test a business idea in Nigeria before you spend on building it
-Slug: test-business-idea-nigeria
-Category: Research
-Excerpt: Before you pay for an app or website, find out who has the problem, what they use today and whether they would pay. Here's a practical way to do it in a few weeks.
-Target searches: how to validate a business idea in Nigeria; product discovery; market research for startups Nigeria
--->
+---
+title: How to test a business idea in Nigeria before you spend on building it
+slug: test-business-idea-nigeria
+category: Research
+excerpt: Before you pay for an app or website, find out who has the problem, what they use today and whether they would pay. Here's a practical way to do it in a few weeks.
+keywords: how to validate a business idea in Nigeria, product discovery, market research for startups Nigeria
+order: 1
 ---
 
 Most new products don’t fail because the team couldn’t build them. They fail because nobody checked whether enough customers wanted them, or because a strong competitor already served those customers well. The good news is that you can find out a lot before you spend on development.

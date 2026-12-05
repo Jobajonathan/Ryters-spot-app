@@ -25,10 +25,6 @@ export function Solid({ as: Tag = 'div', className = '', children, ...rest }: Bo
   return <Tag className={`rs-solid ${className}`.trim()} {...rest}>{children}</Tag>
 }
 
-export function Arrow() {
-  return <span className="rs-arrow" aria-hidden="true">→</span>
-}
-
 /** Primary CTA. Always "Discuss your project", always tracked. */
 export function DiscussButton({ location, service, label = 'Discuss your project', className = '' }: { location: string; service?: string; label?: string; className?: string }) {
   return (

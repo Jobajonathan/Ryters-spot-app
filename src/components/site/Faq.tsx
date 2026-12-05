@@ -11,7 +11,7 @@ export default function Faq({ id, title, items }: { id: string; title: string; i
   return (
     <section className="rs-section rs-light" aria-labelledby={id}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
-      <div className="rs-container rs-faq-wrap">
+      <div className="rs-container rs-faq-wrap rs-reveal">
         <h2 id={id}>{title}</h2>
         <div className="rs-faq">
           {items.map(([q, a]) => (

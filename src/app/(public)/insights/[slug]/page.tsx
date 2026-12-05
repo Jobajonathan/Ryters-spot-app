@@ -1,28 +1,35 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import { CtaBand, PageHero, Solid, Arrow } from '@/components/site/ui'
-import { formatDate, getPublishedPost } from '@/lib/posts'
+import { CtaBand, PageHero, Solid } from '@/components/site/ui'
+import { formatDate, getFilePostSlugs, getPublishedPost } from '@/lib/posts'
+import { categoryIllustration } from '@/components/site/illustrations'
 import { SITE_URL } from '@/lib/site'
 
 export const revalidate = 600
 
 type Params = { params: Promise<{ slug: string }> }
 
+export function generateStaticParams() {
+  return getFilePostSlugs().map((slug) => ({ slug }))
+}
+
 function bold(text: string, key: string) {
   const parts = text.split(/\*\*(.+?)\*\*/g)
   return parts.map((part, i) => (i % 2 === 1 ? <strong key={`${key}-${i}`}>{part}</strong> : part))
 }
 
-/** **bold** and [text](/internal-path) links. Only same-site paths become links. */
+/** **bold** and [text](url) links: same-site paths and https sources only. */
 function inline(text: string) {
   const out: React.ReactNode[] = []
-  const re = /\[([^\]]+)\]\((\/[^)\s]*)\)/g
+  const re = /\[([^\]]+)\]\(((?:\/|https:\/\/)[^)\s]*)\)/g
   let last = 0
   let m: RegExpExecArray | null
   while ((m = re.exec(text))) {
     out.push(...bold(text.slice(last, m.index), `t${last}`))
-    out.push(<Link key={`l${m.index}`} href={m[2]}>{m[1]}</Link>)
+    out.push(m[2].startsWith('/')
+      ? <Link key={`l${m.index}`} href={m[2]}>{m[1]}</Link>
+      : <a key={`l${m.index}`} href={m[2]} rel="noopener noreferrer">{m[1]}</a>)
     last = m.index + m[0].length
   }
   out.push(...bold(text.slice(last), `t${last}`))
@@ -53,6 +60,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return {
     title: post.title,
     description: post.excerpt || undefined,
+    ...(post.keywords?.length ? { keywords: post.keywords } : {}),
     alternates: { canonical: `/insights/${post.slug}` },
     openGraph: { title: post.title, description: post.excerpt || undefined, type: 'article', url: `/insights/${post.slug}`, ...(post.cover_image_url ? { images: [post.cover_image_url] } : {}) },
   }
@@ -95,10 +103,14 @@ export default async function InsightPostPage({ params }: Params) {
       <section className="rs-section rs-light">
         <div className="rs-container">
           <Solid as="article" className="rs-card">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            {post.cover_image_url && <img src={post.cover_image_url} alt="" style={{ borderRadius: 12, marginBottom: '1.5rem' }} />}
+            {post.cover_image_url ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={post.cover_image_url} alt="" style={{ borderRadius: 12, marginBottom: '1.5rem' }} />
+            ) : (
+              categoryIllustration(post.category, 'rs-illo rs-article-illo')
+            )}
             <div className="rs-prose">{post.content ? renderContent(post.content) : null}</div>
-            <p style={{ marginTop: '2rem' }}><Link href="/insights" className="rs-link">Back to Insights <Arrow /></Link></p>
+            <p style={{ marginTop: '2rem' }}><Link href="/insights" className="rs-link">Back to Insights</Link></p>
           </Solid>
         </div>
       </section>

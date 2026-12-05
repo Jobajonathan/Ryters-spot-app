@@ -16,6 +16,12 @@ const legacyRedirects = [
 ]
 
 const nextConfig: NextConfig = {
+  // Insights articles are Markdown files read at request time; ship them with the server bundle.
+  outputFileTracingIncludes: {
+    '/insights': ['src/content/insights/**/*'],
+    '/insights/*': ['src/content/insights/**/*'],
+    '/sitemap.xml': ['src/content/insights/**/*'],
+  },
   images: {
     remotePatterns: [
       { protocol: 'http', hostname: 'localhost' },

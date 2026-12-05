@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { PageHero, Solid } from '@/components/site/ui'
 import { formatDate, getPublishedPosts } from '@/lib/posts'
+import { categoryIllustration } from '@/components/site/illustrations'
 
 export const metadata: Metadata = {
   title: 'Insights: practical notes on building and launching',
@@ -32,10 +33,11 @@ export default async function InsightsPage() {
               <p className="rs-muted">We’re writing them now. Subscribe at the bottom of this page and we’ll email you when the first one is published.</p>
             </Solid>
           ) : (
-            <ul className="rs-grid-3" style={{ listStyle: 'none' }}>
+            <ul className="rs-grid-3 rs-reveal" style={{ listStyle: 'none' }}>
               {posts.map((post) => (
                 <li key={post.id}>
                   <Link href={`/insights/${post.slug}`} className="rs-solid rs-post-card" style={{ height: '100%' }}>
+                    {categoryIllustration(post.category, 'rs-illo rs-post-illo')}
                     {post.category && <span className="rs-tag" style={{ alignSelf: 'flex-start' }}>{post.category}</span>}
                     <h2 style={{ fontSize: '1.25rem' }}>{post.title}</h2>
                     {post.excerpt && <p className="rs-muted">{post.excerpt}</p>}

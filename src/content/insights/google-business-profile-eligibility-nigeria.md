@@ -1,12 +1,10 @@
-<!--
-DRAFT FOR OWNER REVIEW. Publish via Admin → Blog Posts. Paste everything below the line into "Content".
-Title: Can your business get a Google Business Profile? A guide for Nigerian businesses
-Slug: google-business-profile-eligibility-nigeria
-Category: Digital Launch
-Excerpt: A Google Business Profile can put you on Google Maps and in local search, but not every business qualifies. Here's how to check before you apply.
-Target searches: Google Business Profile Nigeria; how to put my business on Google Maps Nigeria; Google My Business eligibility
-Sources checked 5 December 2026: Google Business Profile Help, "Business eligibility and ownership guidelines" and "Guidelines for representing your business on Google". Re-check before publishing; Google updates these pages.
--->
+---
+title: Can your business get a Google Business Profile? A guide for Nigerian businesses
+slug: google-business-profile-eligibility-nigeria
+category: Digital Launch
+excerpt: A Google Business Profile can put you on Google Maps and in local search, but not every business qualifies. Here's how to check before you apply.
+keywords: Google Business Profile Nigeria, how to put my business on Google Maps Nigeria, Google My Business eligibility
+order: 3
 ---
 
 A Google Business Profile (once called Google My Business) is the listing that can show your business on Google Maps and in local search results, with your phone number, opening hours and reviews. For many local businesses, it’s one of the most useful free tools available. But Google has clear rules about who can have one, and breaking them can get a listing suspended.
@@ -53,3 +51,10 @@ That’s fine. Focus on your website, your search setup in Google Search Console
 ## How Ryters Spot helps
 
 As part of our Digital Launch service, we check whether your business qualifies, then set up or clean up your profile so it matches your website. If you don’t qualify, we’ll tell you and focus on what will work instead. [Tell us about your business](/contact?service=digital-launch).
+
+## Sources
+
+Google’s rules change from time to time. We checked these pages on 5 December 2026:
+
+- [Business eligibility and ownership guidelines](https://support.google.com/business/answer/13763036)
+- [Guidelines for representing your business on Google](https://support.google.com/business/answer/3038177)

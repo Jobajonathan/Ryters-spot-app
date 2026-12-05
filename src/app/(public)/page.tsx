@@ -2,8 +2,9 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import TrackedLink from '@/components/site/TrackedLink'
 import Faq from '@/components/site/Faq'
-import { Arrow, CtaBand, DiscussButton, Glass, FlowDiagram } from '@/components/site/ui'
-import { DiscoveryIllustration, LaunchIllustration, TeamIllustration } from '@/components/site/illustrations'
+import { CtaBand, DiscussButton, Glass, FlowDiagram } from '@/components/site/ui'
+import Slides from '@/components/site/Slides'
+import { DevelopIllustration, DiscoveryIllustration, InvestigateIllustration, LaunchIllustration, ShapeIllustration, TeamIllustration } from '@/components/site/illustrations'
 
 export const metadata: Metadata = {
   title: { absolute: 'Product Development & Website Design in Nigeria | Ryters Spot' },
@@ -37,9 +38,9 @@ const paths = [
 ]
 
 const steps = [
-  ['Investigate', 'We look at the customer, the problem and the alternatives they already use.'],
-  ['Shape', 'We decide together what to test or build, and agree what success looks like.'],
-  ['Develop', 'We build the right first version, then improve it using evidence from launch.'],
+  { kicker: 'Step 1', title: 'Investigate', text: 'We look at the customer, the problem and the alternatives they already use. That means short interviews, a look at competitors and a check of what people pay today.', visual: <InvestigateIllustration /> },
+  { kicker: 'Step 2', title: 'Shape', text: 'We decide together what to test or build first, what can wait, and how we’ll know it’s working. You approve the scope and price before any build starts.', visual: <ShapeIllustration /> },
+  { kicker: 'Step 3', title: 'Develop', text: 'We build the right first version and put it in front of customers. Then we use what they actually do to decide what to improve next.', visual: <DevelopIllustration /> },
 ]
 
 const faqs: [string, string][] = [
@@ -78,7 +79,7 @@ export default function HomePage() {
                 <h2>{p.title}</h2>
                 <p>{p.text}</p>
                 <TrackedLink href={p.href} className="rs-link" event={{ name: 'service_card_click', params: { service: p.service, location: 'home_paths' } }}>
-                  {p.link} <Arrow />
+                  {p.link}
                 </TrackedLink>
               </Glass>
             ))}
@@ -87,7 +88,7 @@ export default function HomePage() {
       </section>
 
       <section className="rs-section rs-light" aria-labelledby="who-title" style={{ paddingTop: 'clamp(2rem, 4vw, 3rem)' }}>
-        <div className="rs-container rs-media-split">
+        <div className="rs-container rs-media-split rs-reveal">
           <TeamIllustration className="rs-illo" />
           <div className="rs-stack-lg">
             <div className="rs-accent-rule" aria-hidden="true" />
@@ -104,19 +105,12 @@ export default function HomePage() {
 
       <section id="how-we-work" className="rs-section rs-tint" aria-labelledby="how-title">
         <div className="rs-container">
-          <div className="rs-section-head">
+          <div className="rs-section-head rs-reveal">
             <h2 id="how-title">How we work</h2>
             <p className="rs-lede rs-muted">Every project follows the same three steps, whether it’s a website, a product or a playbook.</p>
           </div>
-          <ol className="rs-steps">
-            {steps.map(([title, text]) => (
-              <li key={title}>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </li>
-            ))}
-          </ol>
-          <p style={{ marginTop: '2rem' }}><Link href="/services" className="rs-link">See all our services <Arrow /></Link></p>
+          <Slides label="How we work, in three steps" slides={steps} />
+          <p style={{ marginTop: '2rem' }}><Link href="/services" className="rs-link">See all our services</Link></p>
         </div>
       </section>
 

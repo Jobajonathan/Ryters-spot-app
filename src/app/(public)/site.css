@@ -187,8 +187,6 @@
   text-underline-offset: 0.25em;
 }
 .rs-link:hover { text-decoration-thickness: 2px; }
-.rs-link .rs-arrow { transition: transform 0.15s ease; }
-.rs-link:hover .rs-arrow { transform: translateX(3px); }
 .rs-dark .rs-link { color: var(--rs-on-dark); }
 .rs-light .rs-link, .rs-tint .rs-link, .rs-solid .rs-link { color: var(--rs-forest-700); }
 
@@ -551,3 +549,89 @@
 .rs-audience { list-style: none; padding: 0; display: grid; gap: 1.1rem; }
 .rs-audience li { display: grid; gap: 0.25rem; padding-left: 1rem; border-left: 3px solid var(--rs-forest-600); }
 .rs-audience strong { font-size: 1.05rem; }
+
+/* ---------- Motion ----------
+   Everything here is decoration. Content is fully visible without it, and
+   the reduced-motion rule above switches all of it off. */
+@keyframes rs-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes rs-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes rs-pop { 0% { opacity: 0; transform: scale(0.85); } 70% { transform: scale(1.04); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes rs-draw { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+@keyframes rs-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes rs-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+
+.rs-anim-float { animation: rs-float 5s ease-in-out infinite; }
+.rs-anim-delay-2 { animation-delay: -2.5s; }
+.rs-anim-in { animation: rs-in 0.6s ease-out both; }
+.rs-anim-pop { animation: rs-pop 0.6s 0.8s ease-out both; transform-box: fill-box; transform-origin: center; }
+.rs-anim-draw { animation: rs-draw 1.2s 0.4s ease-out both; }
+.rs-anim-grow { animation: rs-grow 0.7s ease-out both; transform-box: fill-box; transform-origin: bottom; }
+.rs-anim-pulse { animation: rs-pulse 2.4s ease-in-out infinite; }
+
+/* Hero: copy and the three project steps arrive in turn. */
+.rs-hero-copy > * { animation: rs-in 0.7s ease-out both; }
+.rs-hero-copy > *:nth-child(2) { animation-delay: 0.1s; }
+.rs-hero-copy > *:nth-child(3) { animation-delay: 0.2s; }
+.rs-flow li { animation: rs-in 0.6s ease-out both; }
+.rs-flow li:nth-child(1) { animation-delay: 0.3s; }
+.rs-flow li:nth-child(2) { animation-delay: 0.5s; }
+.rs-flow li:nth-child(3) { animation-delay: 0.7s; }
+
+/* Sections fade up as they scroll into view, where the browser supports it. */
+@supports (animation-timeline: view()) {
+  .rs-reveal { animation: rs-in linear both; animation-timeline: view(); animation-range: entry 0% entry 40%; }
+}
+
+/* Lift on hover for cards that link somewhere. */
+.rs-path-card, .rs-post-card { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.rs-path-card:hover, .rs-post-card:hover { transform: translateY(-4px); }
+
+/* ---------- Slides ---------- */
+.rs-slides { position: relative; }
+.rs-slides-track {
+  display: flex; gap: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory;
+  scrollbar-width: none; overscroll-behavior-x: contain; border-radius: var(--rs-radius);
+}
+.rs-slides-track::-webkit-scrollbar { display: none; }
+.rs-slide {
+  flex: 0 0 100%; scroll-snap-align: start; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(1.25rem, 4vw, 3rem); align-items: center; padding: clamp(1rem, 3vw, 2rem);
+  border-radius: var(--rs-radius); background: #fffdf8; border: 1px solid var(--rs-line-light);
+}
+.rs-slides-dark .rs-slide { background: rgba(246, 243, 234, 0.06); border-color: var(--rs-line-dark); }
+.rs-slide-visual svg { display: block; width: 100%; height: auto; border-radius: 18px; }
+.rs-slide-copy h3 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); margin: 0.6rem 0 0.6rem; }
+.rs-slide-copy p { color: var(--rs-ink-muted); font-size: 1.06rem; }
+.rs-slides-dark .rs-slide-copy p { color: var(--rs-on-dark-muted); }
+.rs-slide-copy p + p { margin-top: 0.75rem; }
+.rs-slide .rs-slide-copy > * { opacity: 0.4; transition: opacity 0.4s ease; }
+.rs-slide.is-current .rs-slide-copy > * { opacity: 1; }
+.rs-slides-controls { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 1.25rem; }
+.rs-slides-btn {
+  width: 44px; height: 44px; border-radius: 999px; display: grid; place-items: center; cursor: pointer;
+  background: var(--rs-forest-700); color: var(--rs-cream); border: 0; transition: background 0.15s ease;
+}
+.rs-slides-btn:hover:not(:disabled) { background: var(--rs-forest-600); }
+.rs-slides-btn:disabled { opacity: 0.35; cursor: default; }
+.rs-slides-dark .rs-slides-btn { background: var(--rs-lime); color: var(--rs-forest-900); }
+.rs-slides-dark .rs-slides-btn:hover:not(:disabled) { background: var(--rs-lime-hover); }
+.rs-slides-btn:focus-visible, .rs-slides-dot:focus-visible { outline: 3px solid var(--rs-lime); outline-offset: 3px; }
+.rs-slides-light .rs-slides-btn:focus-visible, .rs-slides-light .rs-slides-dot:focus-visible { outline-color: var(--rs-forest-700); }
+.rs-slides-dots { display: flex; gap: 0.25rem; }
+.rs-slides-dot {
+  width: 28px; height: 28px; border: 0; background: none; cursor: pointer; display: grid; place-items: center; padding: 0;
+}
+.rs-slides-dot::after { content: ''; width: 10px; height: 10px; border-radius: 999px; background: var(--rs-ink-muted); opacity: 0.35; transition: width 0.25s ease, opacity 0.25s ease; }
+.rs-slides-dark .rs-slides-dot::after { background: var(--rs-on-dark); }
+.rs-slides-dot[aria-current='true']::after { width: 26px; opacity: 1; background: var(--rs-forest-700); }
+.rs-slides-dark .rs-slides-dot[aria-current='true']::after { background: var(--rs-lime); }
+@media (max-width: 760px) {
+  .rs-slide { grid-template-columns: 1fr; }
+  .rs-slide .rs-slide-copy > * { opacity: 1; }
+}
+
+/* Article pictures */
+.rs-post-card .rs-post-illo { border-radius: 12px; margin-bottom: 0.5rem; aspect-ratio: 16 / 10; object-fit: cover; }
+.rs-article-illo { max-width: 560px; margin: 0 auto 2rem; border-radius: 18px; }
+.rs-consent-title { font-weight: 700; font-size: 1rem !important; }
+.rs-consent-current { color: var(--rs-ink-muted); font-size: 0.88rem !important; }

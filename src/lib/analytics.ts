@@ -29,3 +29,33 @@ export function track(event: AnalyticsEvent) {
 
 /** localStorage key holding the visitor's analytics choice: 'granted' | 'denied'. */
 export const CONSENT_KEY = 'rs-analytics-consent'
+
+/** Fired on window whenever the visitor changes their analytics choice. */
+export const CONSENT_CHANGED = 'rs:consent-changed'
+
+export function readConsent(): 'granted' | 'denied' | null {
+  try {
+    const v = localStorage.getItem(CONSENT_KEY)
+    return v === 'granted' || v === 'denied' ? v : null
+  } catch {
+    return null
+  }
+}
+
+export function saveConsent(choice: 'granted' | 'denied') {
+  try { localStorage.setItem(CONSENT_KEY, choice) } catch { /* storage blocked: choice lasts this page view */ }
+  window.gtag?.('consent', 'update', { analytics_storage: choice })
+  if (choice === 'denied') clearAnalyticsCookies()
+  window.dispatchEvent(new Event(CONSENT_CHANGED))
+}
+
+/** Remove Google Analytics cookies (_ga, _ga_<id>) for this host and its parent domain. */
+function clearAnalyticsCookies() {
+  const host = location.hostname
+  const domains = ['', host, `.${host.replace(/^www\./, '')}`]
+  for (const c of document.cookie.split(';')) {
+    const name = c.split('=')[0].trim()
+    if (!name.startsWith('_ga')) continue
+    for (const d of domains) document.cookie = `${name}=; Max-Age=0; path=/${d ? `; domain=${d}` : ''}`
+  }
+}
