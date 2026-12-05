@@ -1,154 +1,132 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
+import TrackedLink from '@/components/site/TrackedLink'
+import Faq from '@/components/site/Faq'
+import { Arrow, CtaBand, DiscussButton, Glass, FlowDiagram } from '@/components/site/ui'
+import { DiscoveryIllustration, LaunchIllustration, TeamIllustration } from '@/components/site/illustrations'
 
-const pillars = [
+export const metadata: Metadata = {
+  title: { absolute: 'Product Development & Website Design in Nigeria | Ryters Spot' },
+  description:
+    'Ryters Spot helps founders and small businesses in Nigeria research ideas, build websites and develop products customers want. Based in Abuja. Discuss your project.',
+  alternates: { canonical: '/' },
+  openGraph: {
+    title: 'Build what customers need. Launch it with confidence.',
+    description: 'Research, product development and websites for founders and small businesses in Nigeria.',
+    url: '/',
+  },
+}
+
+const paths = [
   {
-    id: 'research-intelligence',
-    label: 'Research Intelligence',
-    title: 'Evidence before execution.',
-    text: 'Market research, user research, literature reviews, insight reports and decision briefs that turn uncertainty into usable direction.',
+    service: 'digital-launch',
+    title: 'I need to launch or improve my online presence.',
+    text: 'Make it easier for customers to find, understand and contact your business. We clarify your offer, improve your website and set up the right search and social foundations.',
+    link: 'Explore Digital Launch',
+    href: '/services#digital-launch',
+    Illo: LaunchIllustration,
   },
   {
-    id: 'product-development',
-    label: 'Product Development',
-    title: 'Products built to launch, sell and scale.',
-    text: 'Software development planning, digital presence, sales and marketing systems, business development assets, roadmaps and delivery coordination for products that need market traction.',
-  },
-  {
-    id: 'knowledge-systems',
-    label: 'Knowledge Systems',
-    title: 'Documents, platforms and systems that scale expertise.',
-    text: 'Research documentation, learning products, product manuals, content systems and AI-enabled workflows for teams that need repeatable quality.',
+    service: 'product-discovery-development',
+    title: 'I need to validate or develop a product.',
+    text: 'Find out who would use your idea, what they use today and why they would switch. Then decide what to prototype, test or build first.',
+    link: 'Explore Product Development',
+    href: '/services#product-discovery-development',
+    Illo: DiscoveryIllustration,
   },
 ]
 
-const proof = [
-  ['Build', 'software, digital products and delivery systems'],
-  ['Launch', 'web presence, offers, campaigns and market entry assets'],
-  ['Scale', 'sales, marketing and business development engines'],
+const steps = [
+  ['Investigate', 'We look at the customer, the problem and the alternatives they already use.'],
+  ['Shape', 'We decide together what to test or build, and agree what success looks like.'],
+  ['Develop', 'We build the right first version, then improve it using evidence from launch.'],
 ]
 
-const insightCards = [
-  {
-    title: 'Research before product decisions',
-    text: 'How better context, evidence and decision briefs reduce expensive product mistakes.',
-  },
-  {
-    title: 'Turning expertise into systems',
-    text: 'A practical view of knowledge products, documentation and repeatable delivery assets.',
-  },
-  {
-    title: 'From idea to usable roadmap',
-    text: 'The R&PD method for moving from scattered ambition to scoped product direction.',
-  },
+const faqs: [string, string][] = [
+  ['What does a research and product development company do?', 'We help you find out what customers need before you spend money building, then we build it. Research shows who has the problem, what they use today and what they would pay. Product development turns that into a website, app, service or system, and launch feedback tells you what to improve next.'],
+  ['Do you design websites for small businesses in Nigeria?', 'Yes. Our Digital Launch service covers your offer and website copy, design and build, search setup, Google Business Profile support where your business is eligible, and social media launch assets. Ongoing updates and social media management are available after launch if you want them.'],
+  ['Can you help me validate a business idea before I build it?', 'Yes. Product discovery can be booked on its own. We research the market and talk to likely customers, then give you a decision brief that says whether to build, change direction or stop. You keep the research whatever you decide.'],
+  ['Do you only work with businesses in Abuja?', 'No. We’re based in Abuja and work remotely, so we can work with founders and businesses anywhere in Nigeria.'],
+  ['How much does a project cost?', 'It depends on what you need. We agree a fixed scope and price before any work starts, and payment is split across agreed milestones. Tell us about your project and we’ll suggest the smallest useful first step.'],
 ]
 
 export default function HomePage() {
   return (
     <>
-      <section className="liquid-hero">
-        <div className="liquid-field" aria-hidden="true" />
-        <div className="container liquid-hero-grid">
-          <div className="liquid-hero-copy">
-            <p className="rpd-kicker">Research and Product Development Company</p>
-            <h1>We research, build and scale products.</h1>
-            <p className="liquid-lede">
-              Ryters Spot helps founders and organisations move from idea to market with research, software planning, digital presence, sales systems, marketing assets and product delivery support.
+      <section className="rs-dark rs-hero" aria-labelledby="hero-title">
+        <div className="rs-container rs-hero-grid">
+          <div className="rs-hero-copy">
+            <h1 id="hero-title">Build what customers need. Launch it with confidence.</h1>
+            <p className="rs-lede">
+              Ryters Spot is a Nigeria-based research and product development company. We help founders and small teams make better decisions before they invest, then build the products and systems they need to reach customers.
             </p>
-            <div className="liquid-actions">
-              <Link href="/contact" className="btn btn-accent btn-lg">Hire Ryters Spot</Link>
-              <Link href="/services" className="btn btn-liquid btn-lg">View our services</Link>
+            <div className="rs-actions">
+              <DiscussButton location="home_hero" />
             </div>
           </div>
-
-          <aside className="liquid-glass hero-lab" aria-label="Ryters Spot operating model">
-            <div className="lab-mark">R&amp;PD</div>
-            <p className="lab-label">Product growth model</p>
-            <h2>Research-led. Build-ready. Scale-minded.</h2>
-            <div className="lab-proof">
-              {proof.map(([value, label]) => (
-                <div key={value}>
-                  <strong>{value}</strong>
-                  <span>{label}</span>
-                </div>
-              ))}
-            </div>
-          </aside>
+          <FlowDiagram />
         </div>
       </section>
 
-      <section className="section">
-        <div className="container">
-          <div className="section-intro">
-            <p className="rpd-kicker">What We Build</p>
-            <h2>One company for the work between insight, product and growth.</h2>
-            <p>Most important products need more than an idea. We connect research, software/product planning, digital presence, sales, marketing and business development so the product can launch and scale.</p>
-          </div>
-          <div className="pillar-grid">
-            {pillars.map((pillar, index) => (
-              <article className="liquid-glass pillar-card" key={pillar.id}>
-                <span>0{index + 1}</span>
-                <p className="rpd-kicker">{pillar.label}</p>
-                <h3>{pillar.title}</h3>
-                <p>{pillar.text}</p>
-              </article>
+      <section className="rs-paths-band" aria-labelledby="paths-title">
+        <div className="rs-container">
+          <h2 id="paths-title" style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>Two ways to start</h2>
+          <div className="rs-paths-grid">
+            {paths.map(({ Illo, ...p }) => (
+              <Glass as="article" blur className="rs-path-card" key={p.service}>
+                <Illo className="rs-illo" />
+                <h2>{p.title}</h2>
+                <p>{p.text}</p>
+                <TrackedLink href={p.href} className="rs-link" event={{ name: 'service_card_click', params: { service: p.service, location: 'home_paths' } }}>
+                  {p.link} <Arrow />
+                </TrackedLink>
+              </Glass>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="section section-deep">
-        <div className="container split-section">
-          <div>
-            <p className="rpd-kicker">How We Work</p>
-            <h2>Fluid enough for early ideas. Structured enough for serious delivery.</h2>
-          </div>
-          <div className="method-stack">
-            {[
-              ['01', 'Investigate', 'We gather the research, context, users, market realities and constraints behind the work.'],
-              ['02', 'Shape', 'We define the product, offer, digital presence, growth channels, requirements and decision logic.'],
-              ['03', 'Develop', 'We build the product assets, coordinate delivery and prepare the sales, marketing and operating systems needed to scale.'],
-            ].map(([num, title, text]) => (
-              <div className="method-row" key={num}>
-                <span>{num}</span>
-                <div>
-                  <h3>{title}</h3>
-                  <p>{text}</p>
-                </div>
-              </div>
-            ))}
+      <section className="rs-section rs-light" aria-labelledby="who-title" style={{ paddingTop: 'clamp(2rem, 4vw, 3rem)' }}>
+        <div className="rs-container rs-media-split">
+          <TeamIllustration className="rs-illo" />
+          <div className="rs-stack-lg">
+            <div className="rs-accent-rule" aria-hidden="true" />
+            <h2 id="who-title">Who we help</h2>
+            <p className="rs-lede rs-muted">Founder-led businesses that need research, product or digital skills they don’t have in-house.</p>
+            <ul className="rs-audience">
+              <li><strong>Founders with a new idea</strong><span className="rs-muted">You want evidence that people will use and pay for it before you commit to development.</span></li>
+              <li><strong>Small and medium-sized businesses</strong><span className="rs-muted">Customers struggle to find you online, or your website doesn’t bring in enquiries.</span></li>
+              <li><strong>Businesses entering a new market</strong><span className="rs-muted">You’re launching a new service or business line and need it in front of the right people.</span></li>
+            </ul>
           </div>
         </div>
       </section>
 
-      <section className="section">
-        <div className="container liquid-cta">
-          <p className="rpd-kicker">Begin</p>
-          <h2>Bring the idea, product or research problem. We will help shape the next move.</h2>
-          <p>Share the outcome you want, the deadline you are working with and what already exists. We will respond with a sensible route forward.</p>
-          <Link href="/contact" className="btn btn-accent btn-lg">Talk to Ryters Spot</Link>
+      <section id="how-we-work" className="rs-section rs-tint" aria-labelledby="how-title">
+        <div className="rs-container">
+          <div className="rs-section-head">
+            <h2 id="how-title">How we work</h2>
+            <p className="rs-lede rs-muted">Every project follows the same three steps, whether it’s a website, a product or a playbook.</p>
+          </div>
+          <ol className="rs-steps">
+            {steps.map(([title, text]) => (
+              <li key={title}>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ol>
+          <p style={{ marginTop: '2rem' }}><Link href="/services" className="rs-link">See all our services <Arrow /></Link></p>
         </div>
       </section>
 
-      <section className="section section-alt">
-        <div className="container">
-          <div className="blog-heading-row insight-preview-head">
-            <div>
-              <p className="rpd-kicker">Insights</p>
-              <h2>Thinking from the R&amp;PD floor.</h2>
-            </div>
-            <Link href="/blog" className="btn btn-liquid btn-sm">Visit insights</Link>
-          </div>
-          <div className="insight-preview-grid">
-            {insightCards.map((card) => (
-              <Link href="/blog" className="liquid-glass insight-preview-card" key={card.title}>
-                <span>R&amp;PD Notes</span>
-                <h3>{card.title}</h3>
-                <p>{card.text}</p>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Faq id="home-faq" title="Common questions" items={faqs} />
+
+      <CtaBand
+        location="home_closing"
+        title="What are you trying to launch or improve?"
+        text="Tell us where you are now and what you want to change."
+      />
     </>
   )
 }

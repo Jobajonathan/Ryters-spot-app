@@ -1,23 +1,27 @@
-import Link from 'next/link'
+import type { Metadata } from 'next'
+import { PageHero, Solid } from '@/components/site/ui'
+
+export const metadata: Metadata = {
+  title: 'Terms of service',
+  description: 'The working terms for Ryters Spot engagements and use of this website.',
+  alternates: { canonical: '/terms' },
+}
 
 export default function TermsPage() {
   return (
     <>
-      <header className="page-hero liquid-page-hero">
-        <div className="container">
-          <nav className="breadcrumb" aria-label="Breadcrumb">
-            <Link href="/">Home</Link>
-            <span className="breadcrumb-sep">/</span>
-            <span>Terms</span>
-          </nav>
-          <p className="rpd-kicker">Terms of Service</p>
-          <h1>The working terms for Ryters Spot engagements.</h1>
-          <p>Last updated: 29 July 2026</p>
-        </div>
-      </header>
+      <PageHero
+        crumbs={[{ href: '/', label: 'Home' }, { label: 'Terms' }]}
+        title="Terms of service"
+        lede="The working terms for Ryters Spot engagements."
+      >
+        <p className="rs-dark-muted" style={{ fontSize: '0.95rem' }}>Last updated: 29 July 2026</p>
+      </PageHero>
 
-      <div className="container">
-        <article className="legal-body liquid-glass">
+      <section className="rs-section rs-light">
+        <div className="rs-container">
+          <Solid as="article" className="rs-card">
+            <div className="rs-prose">
           <h2>1. Acceptance</h2>
           <p>These Terms govern use of the Ryters Spot website and any Research and Product Development engagement agreed with Ryters Spot Limited. By using the website or commissioning work from us, you agree to these Terms.</p>
 
@@ -51,8 +55,10 @@ export default function TermsPage() {
           <h2>11. Contact</h2>
           <p>Email: <a href="mailto:hello@theryters.com">hello@theryters.com</a></p>
           <p>Phone: <a href="tel:+2347062057116">+234 706 205 7116</a></p>
-        </article>
-      </div>
+            </div>
+          </Solid>
+        </div>
+      </section>
     </>
   )
 }
