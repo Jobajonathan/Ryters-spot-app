@@ -9,17 +9,37 @@ const supabase = createClient(
   process.env.SUPABASE_SERVICE_ROLE_KEY!
 )
 
+function esc(value: unknown): string {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+}
+
 export async function POST(request: Request) {
   try {
     const body = await request.json()
     const {
-      first_name, last_name, email, phone,
+      email, phone,
       organization, inquiry_type, service,
       message, newsletter_opt
     } = body
 
+    // The contact page sends a single "Name" field as first_name. Split it so
+    // a one-field name is accepted; last_name is optional.
+    const nameParts = [body.first_name, body.last_name]
+      .filter((v: unknown) => typeof v === 'string')
+      .join(' ')
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean)
+    const first_name = nameParts[0] || ''
+    const last_name = nameParts.slice(1).join(' ')
+
     // Validate required fields
-    if (!first_name || !last_name || !email || !message) {
+    if (!first_name || !email || !message) {
       return NextResponse.json({ error: 'Please fill in all required fields.' }, { status: 400 })
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -69,21 +89,21 @@ export async function POST(request: Request) {
                     <table style="width:100%;border-collapse:collapse;">
                       <tr style="border-bottom:1px solid #f3f4f6;">
                         <td style="padding:10px 0;color:#6b7280;font-size:13px;width:140px;">Full Name</td>
-                        <td style="padding:10px 0;font-size:14px;font-weight:600;color:#111;">${first_name} ${last_name}</td>
+                        <td style="padding:10px 0;font-size:14px;font-weight:600;color:#111;">${esc(first_name)} ${esc(last_name)}</td>
                       </tr>
                       <tr style="border-bottom:1px solid #f3f4f6;">
                         <td style="padding:10px 0;color:#6b7280;font-size:13px;">Email</td>
-                        <td style="padding:10px 0;font-size:14px;"><a href="mailto:${email}" style="color:#1B4332;">${email}</a></td>
+                        <td style="padding:10px 0;font-size:14px;"><a href="mailto:${esc(email)}" style="color:#1B4332;">${esc(email)}</a></td>
                       </tr>
-                      ${phone ? `<tr style="border-bottom:1px solid #f3f4f6;"><td style="padding:10px 0;color:#6b7280;font-size:13px;">Phone</td><td style="padding:10px 0;font-size:14px;">${phone}</td></tr>` : ''}
-                      ${organization ? `<tr style="border-bottom:1px solid #f3f4f6;"><td style="padding:10px 0;color:#6b7280;font-size:13px;">Organisation</td><td style="padding:10px 0;font-size:14px;">${organization}</td></tr>` : ''}
+                      ${phone ? `<tr style="border-bottom:1px solid #f3f4f6;"><td style="padding:10px 0;color:#6b7280;font-size:13px;">Phone</td><td style="padding:10px 0;font-size:14px;">${esc(phone)}</td></tr>` : ''}
+                      ${organization ? `<tr style="border-bottom:1px solid #f3f4f6;"><td style="padding:10px 0;color:#6b7280;font-size:13px;">Organisation</td><td style="padding:10px 0;font-size:14px;">${esc(organization)}</td></tr>` : ''}
                       <tr style="border-bottom:1px solid #f3f4f6;">
                         <td style="padding:10px 0;color:#6b7280;font-size:13px;">Inquiry Type</td>
-                        <td style="padding:10px 0;font-size:14px;">${inquiry_type || 'Not specified'}</td>
+                        <td style="padding:10px 0;font-size:14px;">${esc(inquiry_type || 'Not specified')}</td>
                       </tr>
                       <tr style="border-bottom:1px solid #f3f4f6;">
                         <td style="padding:10px 0;color:#6b7280;font-size:13px;">Service</td>
-                        <td style="padding:10px 0;font-size:14px;">${service || 'Not specified'}</td>
+                        <td style="padding:10px 0;font-size:14px;">${esc(service || 'Not specified')}</td>
                       </tr>
                       <tr style="border-bottom:1px solid #f3f4f6;">
                         <td style="padding:10px 0;color:#6b7280;font-size:13px;">Newsletter</td>
@@ -96,11 +116,11 @@ export async function POST(request: Request) {
                     </table>
                     <div style="background:#f8f7f4;border-radius:8px;padding:20px;margin:20px 0;">
                       <p style="margin:0 0 8px;font-size:13px;font-weight:600;color:#374151;text-transform:uppercase;letter-spacing:0.05em;">Message</p>
-                      <p style="margin:0;font-size:14px;color:#374151;line-height:1.7;white-space:pre-wrap;">${message}</p>
+                      <p style="margin:0;font-size:14px;color:#374151;line-height:1.7;white-space:pre-wrap;">${esc(message)}</p>
                     </div>
                     <div style="text-align:center;">
-                      <a href="mailto:${email}?subject=Re: Your enquiry to Ryters Spot" style="display:inline-block;background:#1B4332;color:#fff;font-weight:600;font-size:14px;padding:12px 28px;border-radius:8px;text-decoration:none;">
-                        Reply to ${first_name}
+                      <a href="mailto:${esc(email)}?subject=Re: Your enquiry to Ryters Spot" style="display:inline-block;background:#1B4332;color:#fff;font-weight:600;font-size:14px;padding:12px 28px;border-radius:8px;text-decoration:none;">
+                        Reply to ${esc(first_name)}
                       </a>
                     </div>
                   </td>
@@ -134,7 +154,7 @@ export async function POST(request: Request) {
                 </tr>
                 <tr>
                   <td style="background:#fff;padding:40px;border-radius:0 0 12px 12px;border:1px solid #e5e7eb;border-top:none;">
-                    <h1 style="font-family:Georgia,serif;font-size:24px;color:#1B4332;margin:0 0 8px;">Message received, ${first_name}</h1>
+                    <h1 style="font-family:Georgia,serif;font-size:24px;color:#1B4332;margin:0 0 8px;">Message received, ${esc(first_name)}</h1>
                     <p style="color:#6b7280;font-size:14px;margin:0 0 24px;">Thank you for reaching out to Ryters Spot.</p>
                     <p style="font-size:15px;line-height:1.8;margin:0 0 20px;">
                       We have received your enquiry and a member of our team will respond within <strong>one business day</strong>.
@@ -142,7 +162,7 @@ export async function POST(request: Request) {
                     </p>
                     <div style="background:#f8f7f4;border-radius:8px;padding:20px;margin:20px 0;border-left:3px solid #C9A84C;">
                       <p style="margin:0 0 8px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#6b7280;">Your Message</p>
-                      <p style="margin:0;font-size:14px;color:#374151;line-height:1.7;white-space:pre-wrap;">${message}</p>
+                      <p style="margin:0;font-size:14px;color:#374151;line-height:1.7;white-space:pre-wrap;">${esc(message)}</p>
                     </div>
                     <p style="font-size:14px;color:#6b7280;margin:20px 0 0;">
                       In the meantime, feel free to explore our services or connect with us on LinkedIn.
