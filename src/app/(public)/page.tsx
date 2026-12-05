@@ -109,7 +109,7 @@ export default function HomePage() {
             <h2 id="how-title">How we work</h2>
             <p className="rs-lede rs-muted">Every project follows the same three steps, whether it’s a website, a product or a playbook.</p>
           </div>
-          <Slides label="How we work, in three steps" slides={steps} />
+          <Slides label="How we work, in three steps" slides={steps} autoplay />
           <p style={{ marginTop: '2rem' }}><Link href="/services" className="rs-link">See all our services</Link></p>
         </div>
       </section>

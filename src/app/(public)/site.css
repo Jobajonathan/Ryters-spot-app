@@ -635,3 +635,6 @@
 .rs-article-illo { max-width: 560px; margin: 0 auto 2rem; border-radius: 18px; }
 .rs-consent-title { font-weight: 700; font-size: 1rem !important; }
 .rs-consent-current { color: var(--rs-ink-muted); font-size: 0.88rem !important; }
+.rs-slides-toggle { background: transparent; color: var(--rs-forest-700); border: 2px solid currentColor; margin-left: 0.5rem; }
+.rs-slides-toggle:hover:not(:disabled) { background: rgba(27, 67, 50, 0.08); }
+.rs-slides-dark .rs-slides-toggle { background: transparent; color: var(--rs-lime); }

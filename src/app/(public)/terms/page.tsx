@@ -15,8 +15,7 @@ export default function TermsPage() {
         title="Terms of service"
         lede="The terms for using this website and working with Ryters Spot."
       >
-        {/* OWNER: replace with the publication date once these terms are approved. */}
-          <p className="rs-dark-muted" style={{ fontSize: '0.95rem' }}>Draft revision, December 2026. Previous version: 29 July 2026.</p>
+          <p className="rs-dark-muted" style={{ fontSize: '0.95rem' }}>Last updated: 5 December 2026</p>
       </PageHero>
 
       <section className="rs-section rs-light">

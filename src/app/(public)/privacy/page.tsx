@@ -24,8 +24,7 @@ export default function PrivacyPage() {
         title="Privacy and cookies"
         lede="How we collect, use and protect personal and project information, and how we use cookies."
       >
-        {/* OWNER: replace with the publication date once this notice is approved. */}
-        <p className="rs-dark-muted" style={{ fontSize: '0.95rem' }}>Draft revision, December 2026. Previous version: 29 July 2026.</p>
+        <p className="rs-dark-muted" style={{ fontSize: '0.95rem' }}>Last updated: 5 December 2026</p>
       </PageHero>
 
       <section className="rs-section rs-light">
